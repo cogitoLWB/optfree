@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.js
+!apps/desktop/main.js
+!vite.config.js
+*.js.map
+data/
+certs/*.key
+certs/*.crt
+certs/*.csr
+certs/*.srl
+*.log
+.DS_Store

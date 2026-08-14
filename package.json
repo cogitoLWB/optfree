@@ -1,0 +1,25 @@
+{
+  "name": "optfree",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run cert:ensure && concurrently -k -n server,web -c green,cyan \"npm run dev -w @optfree/server\" \"npm run dev -w @optfree/web\"",
+    "build": "npm run build -w @optfree/shared && npm run build -w @optfree/web && npm run build -w @optfree/server",
+    "test": "npm run test -w @optfree/shared && npm run test -w @optfree/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "cert:ensure": "bash scripts/create-local-ca.sh",
+    "desktop": "npm run build && npm run start -w @optfree/desktop"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
